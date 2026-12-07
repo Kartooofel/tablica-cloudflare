@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tablica-cloudflare", // w panelu Cloudflare projekt musi mieć tę samą nazwę
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // pliki stron nie zużywają limitu zapytań; program obsługuje tylko adresy z danymi
+  "assets": { "directory": "./public", "not_found_handling": "404-page", "run_worker_first": ["/konto/*", "/tablice", "/tablice/*", "/kod/*", "/api/*", "/zywo/*"] },
+  "durable_objects": { "bindings": [{ "name": "KONTO", "class_name": "Konto" }, { "name": "TABLICA", "class_name": "Tablica" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Konto", "Tablica"] }]
+}
